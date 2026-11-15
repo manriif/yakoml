@@ -1,0 +1,23 @@
+[versions]
+
+# Project version
+yeek = "1.0.0"
+
+# Jvm toolchain
+jvm-toolchain = "17"
+
+dokka = "2.3.0"
+kotlin = "2.4.21"
+snakeyaml-engine = "3.2"
+vanniktech-mavenPublish = "0.37.0"
+
+[plugins]
+
+dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+vanniktech-mavenPublish = { id = "com.vanniktech.maven.publish", version.ref = "vanniktech-mavenPublish" }
+
+[libraries]
+
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+snakeyaml-engine = { module = "org.snakeyaml:snakeyaml-engine", version.ref = "snakeyaml-engine" }
