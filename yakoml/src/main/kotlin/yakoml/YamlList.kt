@@ -1,9 +1,11 @@
-package yeek
+@file:Suppress("JavaDefaultMethodsNotOverriddenByDelegation")
+
+package yakoml
 
 /**
  * A YAML sequence, readable as a [List] of nodes.
  *
- * Items are never null. Two lists are equal when they hold equal items, like any [List].
+ * A null item is a [YamlNull]. Two lists are equal when they hold equal items, like any [List].
  * Locations are ignored.
  */
 public class YamlList internal constructor(

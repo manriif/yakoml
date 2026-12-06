@@ -19,118 +19,19 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
-
 plugins {
-    alias(libs.plugins.dokka)
-    alias(libs.plugins.kotlin.jvm)
-    alias(libs.plugins.vanniktech.mavenPublish)
+    alias(libs.plugins.kotlin.jvm) apply false
+    alias(libs.plugins.kotlin.serialization) apply false
+    alias(konventionsLibs.plugins.common) apply false
+    alias(konventionsLibs.plugins.jvm) apply false
+    alias(konventionsLibs.plugins.root)
 }
 
-group = projectProperty("group").get()
-version = libs.versions.yeek.get()
-
-kotlin {
-    explicitApi()
-
-    compilerOptions {
-        languageVersion = KotlinVersion.KOTLIN_2_4
-        apiVersion = KotlinVersion.KOTLIN_2_4
-        allWarningsAsErrors = true
-        progressiveMode = true
-
-        freeCompilerArgs.run {
-            add("-Xreturn-value-checker=full")
-            add("-Xcontext-sensitive-resolution")
-        }
-    }
-
-    jvmToolchain {
-        languageVersion = JavaLanguageVersion.of(libs.versions.jvm.toolchain.get())
-    }
+local {
+    name = "Yakoml"
 }
 
 dependencies {
-    implementation(libs.snakeyaml.engine)
-    testImplementation(libs.kotlin.test)
+    dokka(projects.yakoml)
+    dokka(projects.yakomlSerialization)
 }
-
-tasks.test {
-    useJUnitPlatform()
-}
-
-///////////////////////////////////////////////////////////////////////////
-// Documentation
-///////////////////////////////////////////////////////////////////////////
-
-dokka {
-    moduleName = projectProperty("name")
-
-    dokkaPublications.html {
-        failOnWarning = true
-    }
-
-    dokkaSourceSets.configureEach {
-        sourceLink {
-            localDirectory = layout.projectDirectory.dir("src")
-            remoteUrl(projectProperty("website").map { "$it/tree/main/src" })
-            remoteLineSuffix = "#L"
-        }
-    }
-
-    pluginsConfiguration.html {
-        val inceptionYear = projectProperty("inceptionYear")
-        val devName = projectProperty("dev.name")
-
-        footerMessage = inceptionYear.zip(devName) { year, name ->
-            "© $year $name"
-        }
-    }
-}
-
-///////////////////////////////////////////////////////////////////////////
-// Publishing
-///////////////////////////////////////////////////////////////////////////
-
-mavenPublishing {
-    publishToMavenCentral(automaticRelease = true)
-    signAllPublications()
-
-    pom {
-        val website = projectProperty("website")
-
-        name = projectProperty("name")
-        description = projectProperty("description")
-        url = website
-        inceptionYear = projectProperty("inceptionYear")
-
-        licenses {
-            license {
-                name = projectProperty("license.name")
-                url = website.map { "$it/blob/main/LICENSE" }
-            }
-        }
-
-        developers {
-            developer {
-                id = projectProperty("dev.id")
-                name = projectProperty("dev.name")
-                url = projectProperty("dev.url")
-            }
-        }
-
-        scm {
-            val repository = website.map { it.removePrefix("https://") }
-
-            url = website
-            connection = repository.map { "scm:git:https://$it.git" }
-            developerConnection = repository.map { "scm:git:ssh://git@$it.git" }
-        }
-    }
-}
-
-///////////////////////////////////////////////////////////////////////////
-// Helpers
-///////////////////////////////////////////////////////////////////////////
-
-fun projectProperty(name: String): Provider<String> = providers.gradleProperty("project.$name")

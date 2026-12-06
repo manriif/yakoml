@@ -4,17 +4,16 @@ on:
   push:
     tags:
       - '[0-9]+.[0-9]+.[0-9]+'
+      - '[0-9]+.[0-9]+.[0-9]+-*'
 
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -32,13 +31,24 @@ jobs:
         with:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
           cache-read-only: true
+      - name: Check that the tag is the version
+        if: github.ref_type == 'tag'
+        run: |
+          ./gradlew -q properties --property version | grep -qx "version: $GITHUB_REF_NAME"
       - name: Generate API docs
-        run: ./gradlew dokkaGenerateHtml
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        run: ./gradlew :dokkaGenerate
+      - name: Point docs to this version
+        run: |
+          version=$(ls docs/api)
+          tags=$(git ls-remote -t --refs origin)
+          releases=$(grep -E '/[0-9]+\.[0-9]+\.[0-9]+$' <<< "$tags" || true)
+          if [[ $version != *-* || -z $releases ]]; then
+            echo "<meta http-equiv=\"refresh\" content=\"0; url=$version/\">" > docs/api/index.html
+          fi
+      - name: Deploy to the gh-pages branch
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
-          path: 'build/dokka/html'
-      - name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: docs/api
+          destination_dir: docs
+          keep_files: true

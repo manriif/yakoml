@@ -1,4 +1,4 @@
-package yeek
+package yakoml
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -11,9 +11,11 @@ class YamlMapTest {
 
     private enum class Case { Pascal, Snake }
 
+    private class Server(val host: String, val port: Int)
+
     private val root = parseYaml(
         """
-        |name: yeek
+        |name: yakoml
         |enabled: true
         |count: 3
         |size: 4294967296
@@ -29,7 +31,7 @@ class YamlMapTest {
 
     @Test
     fun readsRequiredValues() {
-        assertEquals("yeek", root.getString("name"))
+        assertEquals("yakoml", root.getString("name"))
         assertTrue(root.getBoolean("enabled"))
         assertEquals(3, root.getInt("count"))
         assertEquals(4294967296L, root.getLong("size"))
@@ -41,7 +43,7 @@ class YamlMapTest {
 
     @Test
     fun readsOptionalValues() {
-        assertEquals("yeek", root.getStringOrNull("name"))
+        assertEquals("yakoml", root.getStringOrNull("name"))
         assertNull(root.getStringOrNull("missing"))
         assertNull(root.getBooleanOrNull("missing"))
         assertNull(root.getIntOrNull("missing"))
@@ -78,10 +80,108 @@ class YamlMapTest {
     }
 
     @Test
+    fun readsNullValuesAsMissing() {
+        val root = parseYaml("a:\nb: ~\n", source = "test.yaml").asMap()
+
+        assertNull(root.getStringOrNull("a"))
+        assertNull(root.getListOrNull("a"))
+        assertNull(root.getMapOrNull("b"))
+        assertTrue(root.getScalars("b").isEmpty())
+    }
+
+    @Test
+    fun requiredGettersFailOnNullValues() {
+        val root = parseYaml("server:\n  port:\n", source = "test.yaml").asMap()
+
+        val exception = assertFailsWith<YamlException> {
+            root.getMap("server").getInt("port")
+        }
+
+        assertEquals("test.yaml:2:8: server.port: expected a scalar, found null", exception.message)
+    }
+
+    @Test
+    fun locatesEmptySectionsAtTheirNull() {
+        val section = parseYaml("section:\n", source = "test.yaml").asMap().getMapOrEmpty("section")
+
+        val exception = assertFailsWith<YamlException> {
+            section.getString("key")
+        }
+
+        assertEquals("test.yaml:1:9: section: missing key `key`", exception.message)
+    }
+
+    @Test
     fun readsScalarsFromOneOrMany() {
         assertEquals(listOf("a"), root.getScalars("single").map(YamlScalar::asString))
         assertEquals(listOf("a", "b"), root.getScalars("many").map(YamlScalar::asString))
         assertTrue(root.getScalars("missing").isEmpty())
+    }
+
+    @Test
+    fun readsStringsFromOneOrMany() {
+        assertEquals(listOf("a"), root.getStrings("single"))
+        assertEquals(listOf("a", "b"), root.getStrings("many"))
+        assertTrue(root.getStrings("missing").isEmpty())
+    }
+
+    @Test
+    fun readsEnumsFromOneOrMany() {
+        val root = parseYaml("one: snake\nmany: [pascal, snake]\n").asMap()
+
+        assertEquals(listOf(Case.Snake), root.getEnums<Case>("one") { it.name.lowercase() })
+        assertEquals(Case.entries, root.getEnums<Case>("many") { it.name.lowercase() })
+        assertTrue(root.getEnums<Case>("missing").isEmpty())
+    }
+
+    @Test
+    fun readsMapsFromOneOrMany() {
+        val text = "one: {a: 1}\nmany: [{a: 2}, {a: 3}]\nscalar: x\n"
+        val root = parseYaml(text, source = "test.yaml").asMap()
+
+        assertEquals(listOf(1), root.getMaps("one").map { it.getInt("a") })
+        assertEquals(listOf(2, 3), root.getMaps("many").map { it.getInt("a") })
+        assertTrue(root.getMaps("missing").isEmpty())
+
+        val exception = assertFailsWith<YamlException> {
+            root.getMaps("scalar")
+        }
+
+        assertEquals(
+            "test.yaml:3:9: scalar: expected a list or a map, found a scalar",
+            exception.message
+        )
+    }
+
+    @Test
+    fun readsStringMaps() {
+        val text = "names: {public: main, count: 2}\nlists: {a: [x]}\n"
+        val root = parseYaml(text, source = "test.yaml").asMap()
+
+        assertEquals(mapOf("public" to "main", "count" to "2"), root.getStringMap("names"))
+        assertTrue(root.getStringMap("missing").isEmpty())
+
+        val exception = assertFailsWith<YamlException> {
+            root.getStringMap("lists")
+        }
+
+        assertEquals("test.yaml:2:12: lists.a: expected a scalar, found a list", exception.message)
+    }
+
+    @Test
+    fun readsSingleEntries() {
+        val text = "one: {users: [id]}\ntwo: {a: 1, b: 2}\n"
+        val root = parseYaml(text, source = "test.yaml").asMap()
+        val (key, node) = root.getMap("one").singleEntry()
+
+        assertEquals("users", key)
+        assertEquals("one.users", node.path)
+
+        val exception = assertFailsWith<YamlException> {
+            root.getMap("two").singleEntry()
+        }
+
+        assertEquals("test.yaml:2:6: two: expected one entry, found 2", exception.message)
     }
 
     @Test
@@ -127,13 +227,29 @@ class YamlMapTest {
 
     @Test
     fun rejectsUnknownKeysWithNullValues() {
-        val root = parseYaml("name: yeek\nnmae:\n", source = "test.yaml").asMap()
+        val root = parseYaml("name: yakoml\nnmae:\n", source = "test.yaml").asMap()
 
         val exception = assertFailsWith<YamlException> {
             root.rejectUnknownKeys("name")
         }
 
         assertEquals("test.yaml:2:1: unknown key `nmae`, expected name", exception.message)
+    }
+
+    @Test
+    fun rejectsUnknownKeysByProperty() {
+        val text = "valid: {host: a, port: 1}\ntypo: {host: a, prot: 1}\n"
+        val root = parseYaml(text, source = "test.yaml").asMap()
+        root.getMap("valid").rejectUnknownKeys(Server::host, Server::port)
+
+        val exception = assertFailsWith<YamlException> {
+            root.getMap("typo").rejectUnknownKeys(Server::host, Server::port)
+        }
+
+        assertEquals(
+            "test.yaml:2:17: typo: unknown key `prot`, expected host or port",
+            exception.message
+        )
     }
 
     @Test

@@ -1,4 +1,4 @@
-package yeek
+package yakoml
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -8,7 +8,7 @@ import kotlin.test.assertTrue
 
 class YamlScalarTest {
 
-    private enum class Case { Snake }
+    private enum class Case { Pascal, Snake }
 
     private fun scalar(text: String): YamlScalar {
         return parseYaml("value: $text", source = "test.yaml").asMap().getScalar("value")

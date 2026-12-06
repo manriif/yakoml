@@ -1,0 +1,11 @@
+public final class yakoml/serialization/DecodeKt {
+	public static final fun decode (Lyakoml/YamlNode;Lkotlinx/serialization/DeserializationStrategy;)Ljava/lang/Object;
+}
+
+public abstract interface annotation class yakoml/serialization/ShortForm : java/lang/annotation/Annotation {
+}
+
+public final synthetic class yakoml/serialization/ShortForm$Impl : yakoml/serialization/ShortForm {
+	public fun <init> ()V
+}
+

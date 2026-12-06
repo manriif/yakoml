@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - '[0-9]+.[0-9]+.[0-9]+'
+      - '[0-9]+.[0-9]+.[0-9]+-*'
 
   workflow_dispatch:
 
@@ -27,6 +28,10 @@ jobs:
         with:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
           cache-read-only: true
+      - name: Check that the tag is the version
+        if: github.ref_type == 'tag'
+        run: |
+          ./gradlew -q properties --property version | grep -qx "version: $GITHUB_REF_NAME"
       - name: Build and test
         run: ./gradlew build
       - name: Publish to Maven Central

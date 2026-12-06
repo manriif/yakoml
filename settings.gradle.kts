@@ -19,14 +19,30 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-rootProject.name = "yeek"
+pluginManagement {
+    includeBuild("build-logic")
 
-plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-}
-
-dependencyResolutionManagement {
     repositories {
         mavenCentral()
+        gradlePluginPortal()
+    }
+
+    plugins {
+        id("io.github.manriif.konventions") version file("konventions.version").readText().trim()
     }
 }
+
+plugins {
+    id("io.github.manriif.konventions")
+}
+
+rootProject.name = "yakoml-project"
+
+konventions {
+    repository = "yakoml"
+    inceptionYear = 2026
+    license = Mit
+}
+
+includeProject("yakoml")
+includeProject("yakoml-serialization")

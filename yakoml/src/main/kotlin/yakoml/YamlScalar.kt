@@ -1,25 +1,21 @@
-package yeek
+package yakoml
 
 import kotlin.enums.EnumEntries
 import kotlin.enums.enumEntries
 
-// YAML 1.2 core schema
-private val DecimalPattern = Regex("[-+]?[0-9]+")
-private val OctalPattern = Regex("0o[0-7]+")
-private val HexadecimalPattern = Regex("0x[0-9a-fA-F]+")
-private val FloatPattern = Regex("[-+]?(\\.[0-9]+|[0-9]+(\\.[0-9]*)?)([eE][-+]?[0-9]+)?")
-private val InfinityPattern = Regex("[-+]?\\.(inf|Inf|INF)")
-private val NanPattern = Regex("\\.(nan|NaN|NAN)")
-
 /**
  * A scalar value, kept as the text written in the source.
  *
- * Conversions follow the YAML 1.2 core schema and fail instead of guessing. Quotes make no
- * difference: `"8080"` reads as an Int just like `8080`.
+ * Its class tells how the YAML 1.2 core schema reads it: [YamlString], [YamlBoolean],
+ * [YamlInteger] or [YamlFloat]. Quoted and block scalars are strings, unless a tag like `!!int`
+ * says otherwise. A null is a [YamlNull], which is not a scalar.
  *
- * Two scalars are equal when they hold the same text. Locations are ignored.
+ * The conversions accept every class, so quotes make no difference to them: `"8080"` reads as an
+ * Int just like `8080`. They follow the core schema and fail instead of guessing.
+ *
+ * Two scalars are equal when they have the same class and the same text. Locations are ignored.
  */
-public class YamlScalar internal constructor(
+public sealed class YamlScalar(
     location: YamlLocation,
     path: String,
     private val content: String
@@ -85,10 +81,17 @@ public class YamlScalar internal constructor(
     /**
      * Returns the entry of [E] whose [name] equals the text of this scalar.
      *
-     * By default the text must match the entry name exactly. Pass [name] to accept another
-     * spelling, like `{ it.name.lowercase() }`.
+     * By default the text must match the entry name exactly, like `Release`. Pass [name] to give
+     * each entry another spelling:
      *
-     * @throws YamlException if no entry matches.
+     * ```
+     * enum class Mode { Debug, Release }
+     *
+     * // Reads `release` as Mode.Release
+     * val mode = scalar.asEnum<Mode> { it.name.lowercase() }
+     * ```
+     *
+     * @throws YamlException if no entry matches. Its message lists the accepted spellings.
      */
     public inline fun <reified E : Enum<E>> asEnum(
         noinline name: (E) -> String = { it.name }
@@ -115,9 +118,56 @@ public class YamlScalar internal constructor(
     // Any
     ///////////////////////////////////////////////////////////////////////////
 
-    override fun equals(other: Any?): Boolean = other is YamlScalar && other.content == content
+    override fun equals(other: Any?): Boolean {
+        return other is YamlScalar && other.javaClass == javaClass && other.content == content
+    }
 
     override fun hashCode(): Int = content.hashCode()
 
     override fun toString(): String = content
 }
+
+///////////////////////////////////////////////////////////////////////////
+// Kinds
+///////////////////////////////////////////////////////////////////////////
+
+/**
+ * A scalar that the YAML 1.2 core schema reads as a string.
+ *
+ * Quoted and block scalars are strings, and so is any plain text that is not a Boolean, a number
+ * or a null.
+ */
+public class YamlString internal constructor(
+    location: YamlLocation,
+    path: String,
+    content: String
+) : YamlScalar(location, path, content)
+
+/**
+ * A scalar that the YAML 1.2 core schema reads as a Boolean, like `true` or `False`.
+ */
+public class YamlBoolean internal constructor(
+    location: YamlLocation,
+    path: String,
+    content: String
+) : YamlScalar(location, path, content)
+
+/**
+ * A scalar that the YAML 1.2 core schema reads as an integer, like `-12`, `0x1F` or `0o17`.
+ *
+ * Its value may not fit in a Long, and [asLong] then fails.
+ */
+public class YamlInteger internal constructor(
+    location: YamlLocation,
+    path: String,
+    content: String
+) : YamlScalar(location, path, content)
+
+/**
+ * A scalar that the YAML 1.2 core schema reads as a float, like `1.5`, `1e3`, `.inf` or `.nan`.
+ */
+public class YamlFloat internal constructor(
+    location: YamlLocation,
+    path: String,
+    content: String
+) : YamlScalar(location, path, content)
