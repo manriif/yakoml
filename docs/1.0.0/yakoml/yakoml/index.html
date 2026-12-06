@@ -1,0 +1,340 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>yakoml</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Yakoml
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">1.0.0
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true" data-filter=":yakoml/main">jvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":yakoml/main" data-filter=":yakoml/main">
+                                <span class="checkbox--icon"></span>
+                                jvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Yakoml
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="Yakoml::yakoml////PointingToDeclaration//90555595">
+  <div class="breadcrumbs"><a href="../index.html">Yakoml</a><span class="delimiter">/</span><span class="current">yakoml</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+    <div class="platform-hinted UnderCoverText" data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":yakoml/main"><p class="paragraph">The entry points <code class="lang-kotlin">readYaml</code>, <code class="lang-kotlin">readYamlOrEmpty</code> and <code class="lang-kotlin">parseYaml</code>, the nodes of a document with their getters and conversions, and <code class="lang-kotlin">YamlException</code>.</p></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="324636788%2FClasslikes%2F90555595" anchor-label="YamlBoolean" id="324636788%2FClasslikes%2F90555595" data-filterable-set=":yakoml/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":yakoml/main" data-filterable-set=":yakoml/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-yaml-boolean/index.html"><span>Yaml</span><wbr><span><span>Boolean</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="324636788%2FClasslikes%2F90555595"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":yakoml/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-yaml-boolean/index.html">YamlBoolean</a> : <a href="-yaml-scalar/index.html">YamlScalar</a></div><div class="brief "><p class="paragraph">A scalar that the YAML 1.2 core schema reads as a Boolean, like <code class="lang-kotlin">true</code> or <code class="lang-kotlin">False</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1382766739%2FClasslikes%2F90555595" anchor-label="YamlException" id="-1382766739%2FClasslikes%2F90555595" data-filterable-set=":yakoml/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":yakoml/main" data-filterable-set=":yakoml/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-yaml-exception/index.html"><span>Yaml</span><wbr><span><span>Exception</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1382766739%2FClasslikes%2F90555595"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":yakoml/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-yaml-exception/index.html">YamlException</a> : <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html">IllegalArgumentException</a></div><div class="brief "><p class="paragraph">An error found while parsing or reading a YAML document.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2140939392%2FClasslikes%2F90555595" anchor-label="YamlFloat" id="-2140939392%2FClasslikes%2F90555595" data-filterable-set=":yakoml/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":yakoml/main" data-filterable-set=":yakoml/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-yaml-float/index.html"><span>Yaml</span><wbr><span><span>Float</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2140939392%2FClasslikes%2F90555595"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":yakoml/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-yaml-float/index.html">YamlFloat</a> : <a href="-yaml-scalar/index.html">YamlScalar</a></div><div class="brief "><p class="paragraph">A scalar that the YAML 1.2 core schema reads as a float, like <code class="lang-kotlin">1.5</code>, <code class="lang-kotlin">1e3</code>, <code class="lang-kotlin">.inf</code> or <code class="lang-kotlin">.nan</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1748910110%2FClasslikes%2F90555595" anchor-label="YamlInteger" id="1748910110%2FClasslikes%2F90555595" data-filterable-set=":yakoml/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":yakoml/main" data-filterable-set=":yakoml/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-yaml-integer/index.html"><span>Yaml</span><wbr><span><span>Integer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1748910110%2FClasslikes%2F90555595"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":yakoml/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-yaml-integer/index.html">YamlInteger</a> : <a href="-yaml-scalar/index.html">YamlScalar</a></div><div class="brief "><p class="paragraph">A scalar that the YAML 1.2 core schema reads as an integer, like <code class="lang-kotlin">-12</code>, <code class="lang-kotlin">0x1F</code> or <code class="lang-kotlin">0o17</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="8534472%2FClasslikes%2F90555595" anchor-label="YamlList" id="8534472%2FClasslikes%2F90555595" data-filterable-set=":yakoml/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":yakoml/main" data-filterable-set=":yakoml/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-yaml-list/index.html"><span>Yaml</span><wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="8534472%2FClasslikes%2F90555595"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":yakoml/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-yaml-list/index.html">YamlList</a> : <a href="-yaml-node/index.html">YamlNode</a>, <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="-yaml-node/index.html">YamlNode</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A YAML sequence, readable as a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a> of nodes.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1566859281%2FClasslikes%2F90555595" anchor-label="YamlLocation" id="1566859281%2FClasslikes%2F90555595" data-filterable-set=":yakoml/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":yakoml/main" data-filterable-set=":yakoml/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-yaml-location/index.html"><span>Yaml</span><wbr><span><span>Location</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1566859281%2FClasslikes%2F90555595"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":yakoml/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-yaml-location/index.html">YamlLocation</a></div><div class="brief "><p class="paragraph">A range of a YAML source, formatted as <code class="lang-kotlin">source:line:column</code> by <a href="-yaml-location/to-string.html">toString</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1382401856%2FClasslikes%2F90555595" anchor-label="YamlMap" id="1382401856%2FClasslikes%2F90555595" data-filterable-set=":yakoml/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":yakoml/main" data-filterable-set=":yakoml/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-yaml-map/index.html"><span>Yaml</span><wbr><span><span>Map</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1382401856%2FClasslikes%2F90555595"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":yakoml/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-yaml-map/index.html">YamlMap</a> : <a href="-yaml-node/index.html">YamlNode</a>, <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-map/index.html">Map</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span><a href="-yaml-node/index.html">YamlNode</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A YAML mapping, readable as a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-map/index.html">Map</a> from keys to nodes.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2138286876%2FClasslikes%2F90555595" anchor-label="YamlNode" id="-2138286876%2FClasslikes%2F90555595" data-filterable-set=":yakoml/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":yakoml/main" data-filterable-set=":yakoml/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-yaml-node/index.html"><span>Yaml</span><wbr><span><span>Node</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2138286876%2FClasslikes%2F90555595"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":yakoml/main"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">class </span><a href="-yaml-node/index.html">YamlNode</a></div><div class="brief "><p class="paragraph">A node of a parsed YAML document: a <a href="-yaml-scalar/index.html">YamlScalar</a>, a <a href="-yaml-list/index.html">YamlList</a>, a <a href="-yaml-map/index.html">YamlMap</a> or a <a href="-yaml-null/index.html">YamlNull</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-51622657%2FClasslikes%2F90555595" anchor-label="YamlNull" id="-51622657%2FClasslikes%2F90555595" data-filterable-set=":yakoml/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":yakoml/main" data-filterable-set=":yakoml/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-yaml-null/index.html"><span>Yaml</span><wbr><span><span>Null</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-51622657%2FClasslikes%2F90555595"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":yakoml/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-yaml-null/index.html">YamlNull</a> : <a href="-yaml-node/index.html">YamlNode</a></div><div class="brief "><p class="paragraph">A null value, written <code class="lang-kotlin">~</code>, <code class="lang-kotlin">null</code> or nothing at all.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1690383610%2FClasslikes%2F90555595" anchor-label="YamlScalar" id="1690383610%2FClasslikes%2F90555595" data-filterable-set=":yakoml/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":yakoml/main" data-filterable-set=":yakoml/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-yaml-scalar/index.html"><span>Yaml</span><wbr><span><span>Scalar</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1690383610%2FClasslikes%2F90555595"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":yakoml/main"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">class </span><a href="-yaml-scalar/index.html">YamlScalar</a> : <a href="-yaml-node/index.html">YamlNode</a></div><div class="brief "><p class="paragraph">A scalar value, kept as the text written in the source.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="819656821%2FClasslikes%2F90555595" anchor-label="YamlString" id="819656821%2FClasslikes%2F90555595" data-filterable-set=":yakoml/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":yakoml/main" data-filterable-set=":yakoml/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-yaml-string/index.html"><span>Yaml</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="819656821%2FClasslikes%2F90555595"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":yakoml/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-yaml-string/index.html">YamlString</a> : <a href="-yaml-scalar/index.html">YamlScalar</a></div><div class="brief "><p class="paragraph">A scalar that the YAML 1.2 core schema reads as a string.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="1531268027%2FFunctions%2F90555595" anchor-label="parseYaml" id="1531268027%2FFunctions%2F90555595" data-filterable-set=":yakoml/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":yakoml/main" data-filterable-set=":yakoml/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="parse-yaml.html"><span>parse</span><wbr><span><span>Yaml</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1531268027%2FFunctions%2F90555595"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":yakoml/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="parse-yaml.html"><span class="token function">parseYaml</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">text<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">source<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span><span class="token string">"&lt;string&gt;"</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-yaml-node/index.html">YamlNode</a></div><div class="brief "><p class="paragraph">Parses <a href="parse-yaml.html">text</a> as a single YAML document, with the YAML 1.2 core schema, and returns its root.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1150248627%2FFunctions%2F90555595" anchor-label="readYaml" id="-1150248627%2FFunctions%2F90555595" data-filterable-set=":yakoml/main"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":yakoml/main" data-filterable-set=":yakoml/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="read-yaml.html"><span>read</span><wbr><span><span>Yaml</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1150248627%2FFunctions%2F90555595"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":yakoml/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html">File</a><span class="token punctuation">.</span><a href="read-yaml.html"><span class="token function">readYaml</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-yaml-node/index.html">YamlNode</a></div><div class="brief "><p class="paragraph">Reads this file as UTF-8 and parses it with <a href="parse-yaml.html">parseYaml</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1467440787%2FFunctions%2F90555595" anchor-label="readYamlOrEmpty" id="1467440787%2FFunctions%2F90555595" data-filterable-set=":yakoml/main"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":yakoml/main" data-filterable-set=":yakoml/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="read-yaml-or-empty.html"><span>read</span><wbr><span>Yaml</span><wbr><span>Or</span><wbr><span><span>Empty</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1467440787%2FFunctions%2F90555595"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":yakoml/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html">File</a><span class="token punctuation">.</span><a href="read-yaml-or-empty.html"><span class="token function">readYamlOrEmpty</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-yaml-node/index.html">YamlNode</a></div><div class="brief "><p class="paragraph">Reads this file with <a href="read-yaml.html">readYaml</a>, or returns an empty <a href="-yaml-map/index.html">YamlMap</a> if the file does not exist.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Maanrifa Bacar Ali</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

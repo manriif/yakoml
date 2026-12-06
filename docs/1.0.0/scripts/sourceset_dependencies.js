@@ -1,0 +1,1 @@
+sourceset_dependencies = '{":yakoml/main":[],":yakoml-serialization/main":[]}'
