@@ -23,7 +23,7 @@ plugins {
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.serialization) apply false
     alias(konventionsLibs.plugins.common) apply false
-    alias(konventionsLibs.plugins.jvm) apply false
+    alias(konventionsLibs.plugins.gradle.runtime) apply false
     alias(konventionsLibs.plugins.root)
 }
 

@@ -4,7 +4,10 @@
 yakoml = "1.0.0"
 
 # Jvm toolchain
-jvm-toolchain = "17"
+jvm-toolchain-default = "17"
+
+# Kotlin of Gradle 9.7.0, the oldest Gradle that runs Yakoml
+gradle-kotlin = "2.4"
 
 kotlin = "2.5.0"
 kotlinx-serialization = "1.13.0"
@@ -12,13 +15,10 @@ snakeyaml-engine = "3.2"
 
 [plugins]
 
-conventions-jvm = { id = "conventions-jvm", version.ref = "yakoml" }
-
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 
 [libraries]
 
-kotlin-gradlePlugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 kotlinx-serializationCore = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
 snakeyaml-engine = { module = "org.snakeyaml:snakeyaml-engine", version.ref = "snakeyaml-engine" }

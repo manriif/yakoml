@@ -21,8 +21,7 @@
  */
 plugins {
     alias(konventionsLibs.plugins.common)
-    alias(konventionsLibs.plugins.jvm)
-    alias(libs.plugins.conventions.jvm)
+    alias(konventionsLibs.plugins.gradle.runtime)
 }
 
 local {
