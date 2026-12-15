@@ -20,20 +20,14 @@
  * SOFTWARE.
  */
 pluginManagement {
-    includeBuild("build-logic")
-
     repositories {
         mavenCentral()
         gradlePluginPortal()
     }
-
-    plugins {
-        id("io.github.manriif.konventions") version file("konventions.version").readText().trim()
-    }
 }
 
 plugins {
-    id("io.github.manriif.konventions")
+    id("io.github.manriif.konventions") version "0.0.10"
 }
 
 rootProject.name = "yakoml-project"
